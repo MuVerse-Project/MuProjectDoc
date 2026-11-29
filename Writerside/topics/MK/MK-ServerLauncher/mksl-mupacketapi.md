@@ -153,6 +153,8 @@ MuPacketAPI4TS 侧对应 `MuPacketError`：未注册的 MP_ID 不再用匿名基
         type: string
         // 服务器所使用的环境名
         env: string
+        // 服务器监听的端口
+        port: number
         // 服务器当前的状态，以数字标识
         // 0 -> 正在创建
         // 1 -> 已停止
@@ -184,6 +186,8 @@ MuPacketAPI4TS 侧对应 `MuPacketError`：未注册的 MP_ID 不再用匿名基
         type: string,
         // 服务器所使用的环境名
         env: string,
+        // 服务器监听的端口
+        port: number,
         // 服务器当前的状态，以数字标识
         // 0 -> 正在创建
         // 1 -> 已停止
@@ -303,6 +307,8 @@ MuPacketAPI4TS 侧对应 `MuPacketError`：未注册的 MP_ID 不再用匿名基
         // 高级：对 JVM 的参数
         // 这通常是通过 MuView-MuServerCreator 选择的固定值，或用户自行决定的
         jvmFlags: string
+        // 服务器监听的端口，必须在 1 - 65535 之间，且不能与已有服务器重复
+        port: number
     }
 }
 ```
