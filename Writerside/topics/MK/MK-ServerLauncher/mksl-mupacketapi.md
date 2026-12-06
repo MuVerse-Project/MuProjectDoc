@@ -319,6 +319,9 @@ MuPacketAPI4TS 侧对应 `MuPacketError`：未注册的 MP_ID 不再用匿名基
 ```
 
 ### muview.muserver:update
+
+只在服务器处于已停止（STOPPED）状态时生效；运行中提交会被服务层回一条 WARN 拒绝。
+
 ```TypeScript
 {
     // 要修改的服务器 ID
@@ -329,12 +332,19 @@ MuPacketAPI4TS 侧对应 `MuPacketError`：未注册的 MP_ID 不再用匿名基
 
     // 服务器启动设置，字段与 create 的 MSSC 相同
     MSSC: {
+        // 分配的最小内存数（单位：M）
         minMemory: number
+        // 分配的最大内存数（单位：M）
         maxMemory: number
+        // 是否需要开启原生 GUI 界面
         hasGui: boolean
+        // 高级：对 JVM 的参数
         jvmFlags: string
+        // 服务器监听的端口，不能与其它服务器重复
         port: number
+        // 异常退出后是否自动重开
         autoRestart: boolean
+        // 自动重开的最长连续次数，到顶就停在 ERROR
         maxRestartAttempts: number
     }
 }
