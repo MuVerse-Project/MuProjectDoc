@@ -81,6 +81,7 @@ MuPacketAPI4TS 侧对应 `MuPacketError`：未注册的 MP_ID 不再用匿名基
 | muview.muserver:create | 用于传送创建服务器请求的包        | MuView → MuCore |
 | muview.muserver:update | 用于传送修改服务器设置请求的包      | MuView → MuCore |
 | muview.muserver:import | 用于传送引入服务器请求的包        | MuView → MuCore |
+| muview.muserver:command | 往服务器控制台送一条指令 | MuView → MuCore |
 | muview.muenv:create    | 在 MuView 中创建 MuEnv 时传送的包 | MuView → MuCore |
 
 
@@ -368,6 +369,16 @@ MuPacketAPI4TS 侧对应 `MuPacketError`：未注册的 MP_ID 不再用匿名基
         // 这通常是通过 MuView-MuServerCreator 选择的固定值，或用户自行决定的
         jvmFlags: string
     } 
+}
+```
+
+### muview.muserver:command
+```TypeScript
+{
+    // 服务器 ID
+    msid: string
+    // 要执行的命令（不带前导斜杠）
+    cmd: string
 }
 ```
 
